@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace JobHunter.Domain;
 
 public sealed class CandidateProfile
@@ -13,6 +15,14 @@ public sealed class CandidateProfile
     public IReadOnlyList<string> PreferredTitles { get; init; } = [];
     public IReadOnlyList<AvailabilityWindow> Availability { get; init; } = [];
     public IReadOnlyList<string> Languages { get; init; } = [];
+
+    /// <summary>Actividad de GitHub fusionada al perfil (null si todavía no se generó o falló).</summary>
+    [JsonPropertyName("github")]
+    public GitHubSnapshot? GitHub { get; init; }
+
+    /// <summary>Datos del perfil de LinkedIn fusionados al perfil (null si no hay export).</summary>
+    [JsonPropertyName("linkedin")]
+    public LinkedInSnapshot? LinkedIn { get; init; }
 
     public IEnumerable<string> AllSkills =>
         SkillGroups.SelectMany(g => g.Items).Distinct(StringComparer.OrdinalIgnoreCase);
