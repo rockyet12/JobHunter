@@ -98,6 +98,50 @@ public sealed class MatchScorerTests
         Assert.Equal(first.IsEligible, second.IsEligible);
     }
 
+    [Fact]
+    public void Skills_LargeProfileStillReachesStrongFit_WhenTheAdAsksForTheCoreStack()
+    {
+        // Regresión: con un perfil de 72 skills (el caso real), normalizar contra el peso total
+        // dejaba el techo en ~10/40 y ningún aviso podía ser "Encaje fuerte". Un aviso que pide
+        // el stack central del perfil tiene que llegar a los 40 puntos de skills.
+        var skills = Enumerable.Range(0, 60)
+            .Select(i => $"Franwork{i}")
+            .Concat(["C#", ".NET", "ASP.NET Core", "EF Core", "REST", "React", "Next.js", "TypeScript",
+                     "Tailwind CSS", "Blazor", "Clean Architecture", "xUnit"])
+            .ToArray();
+        Assert.Equal(72, skills.Length);
+
+        var profile = Build.Profile(("Todo", skills));
+        var job = Build.Job(
+            title: "Full Stack Developer",
+            description: "C# .NET ASP.NET Core Minimal APIs EF Core JWT REST React Next.js TypeScript " +
+                         "Tailwind CSS Blazor Clean Architecture DDD SOLID xUnit Moq PostgreSQL SQLite " +
+                         "Docker GitHub Actions Redis",
+            regions: ["Worldwide"],
+            seniority: SeniorityLevel.Mid,
+            publishedAt: Build.Now.AddDays(-1));
+
+        var score = new MatchScorer(() => Build.Now).Score(job, profile);
+
+        // Casi todo el presupuesto de skills cubierto: el aviso pide el stack central del perfil.
+        Assert.InRange(score.SkillPoints, 36, 40);
+        Assert.True(score.Total >= 80, $"Un match del stack central debe ser StrongFit, fue {score.Total}.");
+        Assert.Equal(FitVerdict.StrongFit, score.Verdict);
+    }
+
+    [Fact]
+    public void Skills_FewMatchesAgainstABigProfile_StayProportionalAndLow()
+    {
+        // El otro extremo: un aviso que menciona 2 skills del perfil no puede puntuar alto
+        // sólo por el tamaño del perfil.
+        var profile = Build.Profile(("Todo", Build.DefaultSkillGroups.SelectMany(g => g.Items).ToArray()));
+        var job = Build.Job(title: "Rol sin relación", description: "Buscamos C# y Docker.");
+
+        var score = new MatchScorer(() => Build.Now).Score(job, profile);
+
+        Assert.InRange(score.SkillPoints, 1, 10);
+    }
+
     // ---------------------------------------------------------------- skills (40)
 
     [Fact]

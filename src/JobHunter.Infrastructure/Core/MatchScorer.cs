@@ -25,6 +25,17 @@ namespace JobHunter.Infrastructure.Core;
 /// </summary>
 public sealed class MatchScorer : IMatchScorer
 {
+    /// <summary>
+    /// Peso de skills que se considera "match completo" para los 40 puntos.
+    ///
+    /// El denominador no puede ser el peso de TODO el perfil: un perfil real tiene decenas de
+    /// skills (el de Roque, 72), y ningún aviso las menciona todas. Normalizar contra ese total
+    /// dejaba el techo práctico en ~10/40 y volvía inalcanzable el veredicto «Encaje fuerte».
+    /// Un aviso remoto típico pide entre 8 y 15 tecnologías, así que se satura ahí: matchear ese
+    /// bloque ya vale los 40 puntos, y por debajo el puntaje sigue siendo proporcional.
+    /// </summary>
+    public const double SkillMatchBudget = 15d;
+
     /// <summary>Tope de skills faltantes que se reportan, para que el reporte no se vuelva un muro.</summary>
     public const int MaxMissingSkills = 8;
 
@@ -156,9 +167,12 @@ public sealed class MatchScorer : IMatchScorer
             }
         }
 
-        var points = totalWeight <= 0
+        // El denominador es el peso total del perfil, pero saturado en el presupuesto de match:
+        // así un perfil con 72 skills no exige que el aviso nombre las 72 para llegar a 40.
+        var budget = Math.Min(totalWeight, SkillMatchBudget);
+        var points = budget <= 0
             ? 0
-            : (int)Math.Round(SkillMax * (matchedWeight / totalWeight), MidpointRounding.AwayFromZero);
+            : (int)Math.Round(SkillMax * (Math.Min(matchedWeight, budget) / budget), MidpointRounding.AwayFromZero);
 
         points = Math.Clamp(points, 0, SkillMax);
 
