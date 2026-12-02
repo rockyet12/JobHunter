@@ -1,6 +1,10 @@
 bin/
 obj/
 node_modules/
+data/profile.json
+data/github.json
+data/linkedin.json
+data/linkedin-export/
 data/reports/
 data/jobs.db
 data/jobs.db-*

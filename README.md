@@ -35,7 +35,11 @@ data/                       profile.json, jobs.db y reports/ (ignorados por git)
 # 1. extraer el perfil real desde ~/portfolio
 node tools/profile.mjs
 
-# 2. arrancar la API + interfaz
+# 2. sumar evidencia externa (opcional pero recomendado)
+node tools/github.mjs                 # data/github.json desde la API pública de GitHub
+node tools/linkedin.mjs               # data/linkedin.json desde un export local del perfil
+
+# 3. arrancar la API + interfaz
 dotnet run --project src/JobHunter.Web
 ```
 
@@ -68,3 +72,15 @@ dotnet test tests/JobHunter.Tests.Web
 ## Datos
 
 La carpeta de datos se resuelve con `JOBHUNTER_DATA_DIR` o, por defecto, `<raíz del repo>/data`.
+
+| Archivo | Origen | Uso |
+| --- | --- | --- |
+| `data/profile.json` | `tools/profile.mjs` desde `~/portfolio` | perfil base del scoring |
+| `data/github.json` | `tools/github.mjs` (API pública) | actividad real: repos, lenguajes, estrellas |
+| `data/linkedin.json` | `tools/linkedin.mjs` desde el export oficial | headline, skills y puestos declarados |
+| `data/jobs.db` | SQLite interno | avisos persistidos |
+| `data/reports/` | API `/api/report` | reportes generados |
+
+GitHub y LinkedIn son **evidencia opcional**: si el archivo falta o está roto, el enricher devuelve
+el perfil intacto y la búsqueda sigue funcionando. LinkedIn nunca se scrapea: se lee el export
+oficial en `data/linkedin-export/` (`Settings > Data privacy > Get a copy of your data`).

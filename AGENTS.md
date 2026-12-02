@@ -10,8 +10,16 @@ Buscador de empleos **solo remotos** para el perfil de Roque J. Rivas (Full Stac
 - `tools/` — extractor de perfil desde ~/portfolio, generador de reportes
 
 ## Contratos congelados (no cambies firmas, agrega si necesitás)
-- `IJobSource`, `IProfileProvider`, `IMatchScorer`, `IJobStore`, `IReportWriter`
+- `IJobSource`, `IProfileProvider`, `IMatchScorer`, `IJobStore`, `IReportWriter`, `IProfileEnricher`
 - `JobPosting`, `CandidateProfile`, `MatchScore`, `ScoredJob`, `SearchReport`
+- `GitHubSnapshot`, `LinkedInSnapshot`, `RepositoryEvidence` (evidencia externa del perfil)
+
+## Evidencia externa (GitHub / LinkedIn)
+- `tools/github.mjs` → `data/github.json` con la foto pública de GitHub (`GitHubSnapshot`).
+- `tools/linkedin.mjs` → `data/linkedin.json` desde un export local del candidato (`LinkedInSnapshot`).
+  Nunca se scrapea LinkedIn: sólo se lee el export oficial.
+- Los `IProfileEnricher` (`GitHubEnricher`, `LinkedInEnricher`) fusionan esas fotos al perfil al
+  puntuar. Si el archivo no existe o está roto, el perfil queda intacto: la búsqueda nunca se cae.
 
 ## Reglas de producto
 1. SOLO trabajos remotos. Se descarta lo on-site/híbrido.
