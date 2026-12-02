@@ -6,13 +6,31 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Los tests de fuentes ejercitan los parsers puros (internal) sin tocar la red. -->
+    <InternalsVisibleTo Include="JobHunter.Tests.Sources" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+    <!-- Fuentes HTTP (Agente A): ILogger<T> inyectado, sin Console. -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
   </ItemGroup>
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    El registro de fuentes (Sources/SourcesRegistration.cs) es del Agente A y se escribe en paralelo.
+    La constante JOBHUNTER_SOURCES_AVAILABLE se define sola en cuanto el archivo aparece, así
+    InfrastructureRegistration compila con o sin él y se engancha sin cambios manuales.
+  -->
+  <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)/Sources/SourcesRegistration.cs')">
+    <DefineConstants>$(DefineConstants);JOBHUNTER_SOURCES_AVAILABLE</DefineConstants>
   </PropertyGroup>
 
 </Project>
