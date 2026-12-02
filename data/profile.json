@@ -1,0 +1,370 @@
+{
+  "name": "Roque J. Rivas",
+  "headline": "Desarrollador Full Stack · Docente",
+  "location": "Buenos Aires, Argentina · Remoto",
+  "timeZoneId": "America/Argentina/Buenos_Aires",
+  "utcOffsetMinutes": -180,
+  "yearsExperience": 6,
+  "skillGroups": [
+    {
+      "title": "Backend",
+      "items": [
+        "C#",
+        ".NET 9 / 10",
+        "ASP.NET Core",
+        "Minimal APIs",
+        "Controllers",
+        "EF Core",
+        "LINQ",
+        "GraphQL",
+        "REST",
+        "JWT",
+        "Identity",
+        "Rate limiting"
+      ]
+    },
+    {
+      "title": "Frontend",
+      "items": [
+        "React 19",
+        "Next.js 16",
+        "TypeScript",
+        "JavaScript",
+        "React Router",
+        "Vite",
+        "Tailwind CSS",
+        "Framer Motion",
+        "React Hook Form",
+        "Axios",
+        "Lucide",
+        "Blazor"
+      ]
+    },
+    {
+      "title": "Arquitectura y pruebas",
+      "items": [
+        "Clean Architecture",
+        "DDD",
+        "SOLID",
+        "Repository",
+        "Unit of Work",
+        "Result pattern",
+        "Casos de uso",
+        "xUnit",
+        "Moq",
+        "FluentAssertions"
+      ]
+    },
+    {
+      "title": "Datos",
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "SQLite",
+        "EF Core Migrations",
+        "Fluent API",
+        "Npgsql",
+        "Pomelo",
+        "SQL"
+      ]
+    },
+    {
+      "title": "IA y LLMs",
+      "items": [
+        "OpenAI API",
+        "Anthropic Claude",
+        "Prompt engineering",
+        "RAG",
+        "Embeddings",
+        "Ollama",
+        "MCP",
+        "Agentes de código"
+      ]
+    },
+    {
+      "title": "Infraestructura y herramientas",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "Git",
+        "GitHub",
+        "GitHub Actions",
+        "Linux",
+        "Vercel",
+        "Swagger / OpenAPI",
+        "Scalar",
+        "Health checks",
+        "Prometheus",
+        "Serilog",
+        "FluentValidation",
+        "Redis"
+      ]
+    },
+    {
+      "title": "Habilidades blandas",
+      "items": [
+        "Atención al detalle",
+        "Comunicación clara",
+        "Responsabilidad",
+        "Adaptabilidad",
+        "Trabajo en equipo",
+        "Resolución de problemas",
+        "Orientación al cliente"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "RepoLens",
+      "tagline": "Auditoría determinística de repositorios de GitHub: un score 0–100 con hallazgos accionables.",
+      "stack": [
+        ".NET 10",
+        "ASP.NET Core",
+        "Clean Architecture",
+        "React 19",
+        "TypeScript",
+        "Docker",
+        "GitHub Actions",
+        "OpenAI"
+      ],
+      "highlights": [
+        "Motor de reglas determinístico: mismo repositorio, mismo score. La IA escribe prosa y nunca suma puntos.",
+        "38 tests sobre reglas, evaluador, parser y caso de uso con dobles de prueba, sin tocar la red.",
+        "Clean Architecture con dependencias hacia adentro: el dominio no referencia ningún framework.",
+        "Cliente de GitHub con reintentos y backoff, más un modo demo offline que funciona sin token.",
+        "Docker y CI en GitHub Actions verificados: imagen construida y contenedor probado de punta a punta."
+      ]
+    },
+    {
+      "name": "GiuCrew",
+      "tagline": "Plataforma de pedidos para una hamburguesería, con lógica de negocio bien modelada.",
+      "stack": [
+        ".NET 10",
+        "C#",
+        "Clean Architecture",
+        "DDD",
+        "Blazor WASM",
+        "xUnit",
+        "Moq",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        "17 entidades de dominio con validaciones encapsuladas e invariantes protegidas.",
+        "713 pruebas automatizadas en cuatro proyectos de test: dominio, aplicación, Web API con integración y Blazor, todas en verde.",
+        "Patrón Result para modelar errores sin usar excepciones como flujo de control.",
+        "Un handler por caso de uso y contratos de persistencia desacoplados de la infraestructura.",
+        "Ciclo de vida de pagos separado del estado del pedido, con historial de transiciones."
+      ]
+    },
+    {
+      "name": "Gunter Bar",
+      "tagline": "Sistema de gestión para un bar: catálogo, carrito, pedidos y panel de vendedor.",
+      "stack": [
+        ".NET 9",
+        "ASP.NET Core",
+        "Casos de uso",
+        "EF Core",
+        "MySQL",
+        "JWT",
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Docker"
+      ],
+      "highlights": [
+        "API en cuatro capas (Domain, Application, Infrastructure, Presentation) con 7 controladores.",
+        "Autenticación JWT con refresh tokens, validación con FluentValidation y manejo de errores centralizado.",
+        "Dos aplicaciones React 19 independientes según el rol del usuario, sobre la misma API.",
+        "Health checks y métricas de Prometheus para pedidos, latencia y errores.",
+        "Docker Compose con MySQL, API y ambos frontends listos para levantar con un comando."
+      ]
+    },
+    {
+      "name": "BlazorJwtDemo",
+      "tagline": "Autenticación JWT completa en .NET 10 con Blazor y panel de administración.",
+      "stack": [
+        ".NET 10",
+        "Blazor",
+        "Minimal APIs",
+        "Identity",
+        "JWT",
+        "EF Core",
+        "SQLite",
+        "Scalar",
+        "xUnit"
+      ],
+      "highlights": [
+        "Rotación de refresh tokens con detección de reutilización.",
+        "Bloqueo de cuenta tras 5 intentos fallidos y rate limiting por IP.",
+        "Panel de administración con métricas, búsqueda paginada y gestión de roles.",
+        "Rate limiting por IP con ventana fija para proteger login y registro.",
+        "Documentación interactiva de la API con OpenAPI y Scalar."
+      ]
+    },
+    {
+      "name": "AguaVida",
+      "tagline": "Reporte ciudadano de problemas de agua con mapa, fotos y geolocalización.",
+      "stack": [
+        "Node.js",
+        "Express",
+        "Firebase Auth",
+        "Firestore",
+        "Leaflet",
+        "Bootstrap",
+        "JavaScript"
+      ],
+      "highlights": [
+        "Autenticación con Firebase Auth y persistencia en Firestore.",
+        "Mapa interactivo y geolocalización de cada reporte.",
+        "Subida de imágenes con validación de tamaño y tipo.",
+        "API REST con más de 12 endpoints documentados y probados."
+      ]
+    },
+    {
+      "name": "Cocina",
+      "tagline": "API de recetas con REST y GraphQL sobre Clean Architecture.",
+      "stack": [
+        ".NET",
+        "ASP.NET Core MVC",
+        "HotChocolate",
+        "GraphQL",
+        "EF Core",
+        "MySQL"
+      ],
+      "highlights": [
+        "Cinco proyectos separados por responsabilidad.",
+        "REST y GraphQL (queries y mutations) sobre el mismo dominio.",
+        "EF Core con MySQL y validadores en la capa de aplicación."
+      ]
+    },
+    {
+      "name": "Vuelos Tsukuyomi",
+      "tagline": "E-commerce de viajes full-stack con roles y panel de ventas.",
+      "stack": [
+        "ASP.NET Core",
+        "C#",
+        "EF Core",
+        "JWT",
+        "React",
+        "JavaScript"
+      ],
+      "highlights": [
+        "Autorización por roles validada en el backend, no solo en la interfaz.",
+        "Carrito de compras con alta, baja y modificación de ítems.",
+        "Panel de reportes de ventas para el rol gerente."
+      ]
+    },
+    {
+      "name": "SportStyle",
+      "tagline": "Sistema de e-commerce deportivo en .NET con cuatro capas (Domain, Application, Infrastructure, Presentation), 21 entidades de dominio y EF Core con migraciones. Lo armé para las Olimpiadas de Informática.",
+      "stack": [
+        ".NET",
+        "C#",
+        "Clean Architecture",
+        "EF Core",
+        "SQL Server"
+      ],
+      "highlights": []
+    },
+    {
+      "name": "Proyecto-LOG",
+      "tagline": "API de usuarios con Minimal APIs en .NET, separada por funcionalidad. Uno de mis primeros proyectos de backend.",
+      "stack": [
+        ".NET",
+        "Minimal APIs",
+        "C#"
+      ],
+      "highlights": []
+    },
+    {
+      "name": "Tienda don Pedro",
+      "tagline": "API CRUD de productos con REST, Swagger y GraphQL (HotChocolate) sobre EF Core y MySQL. Proyecto guía para POO.",
+      "stack": [
+        "ASP.NET Core",
+        "REST",
+        "GraphQL",
+        "Swagger",
+        "EF Core"
+      ],
+      "highlights": []
+    },
+    {
+      "name": "Vida Agua",
+      "tagline": "Formulario web en Next.js 16, TypeScript y Tailwind para reportar problemas de cañerías. Desplegado en Vercel.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind"
+      ],
+      "highlights": []
+    },
+    {
+      "name": "Inventario",
+      "tagline": "API de inventario organizada en capas (Domain, Application, Infrastructure) para practicar separación de responsabilidades.",
+      "stack": [
+        ".NET",
+        "C#",
+        "Clean Architecture"
+      ],
+      "highlights": []
+    },
+    {
+      "name": "css-animation",
+      "tagline": "Experimentos de animaciones con CSS puro, sin librerías.",
+      "stack": [
+        "CSS",
+        "HTML"
+      ],
+      "highlights": []
+    },
+    {
+      "name": "BD-cine",
+      "tagline": "Primer proyecto de base de datos relacional con C#, de mis inicios en 2023.",
+      "stack": [
+        "C#",
+        "SQL"
+      ],
+      "highlights": []
+    }
+  ],
+  "preferredTitles": [
+    "Desarrollador Full Stack",
+    "Full Stack Developer",
+    "Docente — Laboratorio de POO y Redes",
+    "Teacher — OOP Lab & Networking",
+    "Técnico Informático Freelance",
+    "Freelance IT Technician",
+    ".NET Developer",
+    "Desarrollador .NET",
+    "React Developer",
+    "Backend Developer",
+    "C# Developer",
+    "Software Engineer",
+    "Docente Técnico",
+    "Technical Teacher"
+  ],
+  "availability": [
+    {
+      "label": "Modalidad",
+      "value": "100% remoto"
+    },
+    {
+      "label": "Franja horaria",
+      "value": "14 a 22 hs (GMT-3), de lunes a viernes"
+    },
+    {
+      "label": "Zona horaria",
+      "value": "GMT-3 · solapamiento con LATAM, EE. UU. y Europa"
+    },
+    {
+      "label": "Inicio",
+      "value": "Inmediato · part-time o full-time"
+    }
+  ],
+  "languages": [
+    "Español (Nativo)",
+    "Guaraní (Nativo)",
+    "Inglés (Técnico · lectura de documentación y comunicación básica)"
+  ]
+}

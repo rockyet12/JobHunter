@@ -1,0 +1,89 @@
+name: radar
+
+on:
+  schedule:
+    # Todos los días a las 10:00 UTC (07:00 en Buenos Aires).
+    - cron: "0 10 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Una corrida a la vez; si llega otra, se cancela la anterior.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restaurar dependencias
+        run: dotnet restore JobHunter.slnx
+
+      - name: Test
+        run: dotnet test JobHunter.slnx --nologo
+
+      # La evidencia de GitHub se regenera en cada corrida: es la parte que cambia sola.
+      - name: Actualizar la evidencia de GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/github.mjs
+
+      # LinkedIn es opcional: se lee el export si está versionado en el repo.
+      # Si no existe, el enricher deja el perfil intacto y el radar sigue.
+      - name: Sumar evidencia de LinkedIn (si hay export)
+        run: |
+          if [ -d data/linkedin-export ]; then
+            node tools/linkedin.mjs || echo "::warning::El export de LinkedIn no se pudo leer; sigo sin esa evidencia."
+          else
+            echo "Sin data/linkedin-export; el radar corre sólo con GitHub."
+          fi
+
+      - name: Generar el sitio
+        env:
+          JOBHUNTER_DATA_DIR: ${{ github.workspace }}/data
+        run: dotnet run --project tools/JobHunter.Radar --configuration Release -- --out=site --min-score=45 --max-results=60
+
+      # El sitio no debe poder inyectar scripts ni salirse de su carpeta.
+      - name: Revisar el sitio generado
+        run: |
+          test -f site/index.html || { echo "::error::No se generó site/index.html"; exit 1; }
+          grep -q "Radar de empleos" site/index.html || { echo "::error::La página no tiene el título esperado"; exit 1; }
+          if grep -Eiq "<script[^>]+src=\"https?://" site/index.html; then
+            echo "::error::El sitio carga scripts externos; tiene que ser autocontenido."
+            exit 1
+          fi
+          size=$(stat -c%s site/index.html)
+          echo "index.html: ${size} bytes"
+          test "$size" -gt 5000 || { echo "::error::La página parece vacía (${size} bytes)."; exit 1; }
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
