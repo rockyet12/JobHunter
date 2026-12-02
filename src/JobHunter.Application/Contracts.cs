@@ -38,6 +38,18 @@ public interface IMatchScorer
     MatchScore Score(JobPosting job, CandidateProfile profile);
 }
 
+/// <summary>
+/// Suma evidencia externa (GitHub, LinkedIn) al perfil del portfolio antes de puntuar.
+/// Recibe el perfil ya cargado y devuelve una copia enriquecida: si la evidencia no existe
+/// o no se puede leer, devuelve el mismo perfil sin inventar nada.
+/// </summary>
+public interface IProfileEnricher
+{
+    string Name { get; }
+
+    Task<CandidateProfile> EnrichAsync(CandidateProfile profile, CancellationToken ct = default);
+}
+
 public interface IJobStore
 {
     Task InitializeAsync(CancellationToken ct = default);
