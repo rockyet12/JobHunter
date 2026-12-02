@@ -1,0 +1,115 @@
+{
+  "job-count": 5,
+  "jobs": [
+    {
+      "id": 2091165,
+      "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+      "title": "Full-Stack Developer",
+      "company_name": "Fluence International, Inc.",
+      "company_logo": "https://remotive.com/job/2091165/logo",
+      "category": "Software Development",
+      "tags": [
+        "admin",
+        "api",
+        "AWS",
+        "backend",
+        "cloud",
+        "docker",
+        "frontend",
+        "fullstack",
+        "javascript",
+        "react",
+        "security",
+        "UI/UX",
+        "AI/ML",
+        "automation",
+        "documentation",
+        "healthcare",
+        "Typescript ",
+        "web applications",
+        "SOLID",
+        "JSON",
+        "serverless",
+        "next.js",
+        "github",
+        "REST",
+        "mental health",
+        "BaaS",
+        "datadog"
+      ],
+      "job_type": "contract",
+      "publication_date": "2026-11-29T18:56:57",
+      "candidate_required_location": "Worldwide",
+      "salary": "$3.5k–$5k/month",
+      "description": "<p><p>We are a fully remote company. Work from anywhere.</p></p>"
+    },
+    {
+      "id": 2091212,
+      "url": "https://remotive.com/remote-jobs/customer-service/produktspezialist-in-german-speaking-2091212",
+      "title": "Produktspezialist:in (German-speaking)",
+      "company_name": "Creative Force ",
+      "company_logo": "https://remotive.com/job/2091212/logo",
+      "category": "Customer Service",
+      "tags": [
+        "api",
+        "CSS",
+        "html",
+        "javascript",
+        "saas",
+        "onboarding",
+        "responsive"
+      ],
+      "job_type": "full_time",
+      "publication_date": "2026-11-25T11:26:35",
+      "candidate_required_location": "Europe, EMEA, Germany, European timezones",
+      "salary": "",
+      "description": "<p><p>Remote, must overlap CET. Hybrid in office once a quarter.</p></p>",
+      "company_logo_url": "https://remotive.com/job/2091212/logo"
+    },
+    {
+      "id": 2091179,
+      "url": "https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179",
+      "title": "WordPress Theme & Plugin Developer",
+      "company_name": "Steward Web Development",
+      "company_logo": "https://remotive.com/job/2091179/logo",
+      "category": "Software Development",
+      "tags": [
+        "fullstack",
+        "wordpress",
+        "OOP",
+        "themes"
+      ],
+      "job_type": "contract",
+      "publication_date": "2026-11-24T10:31:32",
+      "candidate_required_location": "Americas, LATAM, Canada, USA timezones",
+      "salary": "$57K - $67K",
+      "description": "<p><p>Remoto para LATAM y Americas.</p></p>"
+    },
+    {
+      "id": 999001,
+      "url": "https://remotive.com/remote-jobs/software-development/x-999001",
+      "title": "Senior Backend Engineer .NET",
+      "company_name": "Acme Remote",
+      "category": "Software Development",
+      "tags": [
+        "c#",
+        ".net",
+        "azure"
+      ],
+      "job_type": "full_time",
+      "publication_date": "2026-11-20T09:00:00",
+      "candidate_required_location": "Worldwide",
+      "salary": ""
+    },
+    {
+      "id": "999002",
+      "title": "Junior React Developer",
+      "company_name": null,
+      "publication_date": null,
+      "candidate_required_location": null,
+      "salary": null,
+      "description": null,
+      "tags": null
+    }
+  ]
+}

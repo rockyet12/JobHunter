@@ -1,0 +1,104 @@
+{
+  "jobCount": 5,
+  "jobs": [
+    {
+      "id": 165325,
+      "url": "https://jobicy.com/jobs/165325-staff-product-engineer-client-marketing-us",
+      "jobSlug": "165325-staff-product-engineer-client-marketing-us",
+      "jobTitle": "Staff Product Engineer, Client Marketing - US",
+      "companySlug": "luxury-presence",
+      "companyName": "Luxury Presence",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2022/05/f2b241fb769140fff2f70e8efaf5c0ff.jpg",
+      "jobIndustry": [
+        "Software Engineering"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [
+        "senior"
+      ],
+      "jobGeo": "USA",
+      "jobLevel": "Senior",
+      "jobExcerpt": "<p>Luxury Presence is building the AI growth platform for real estate. Backed by Bessemer Venture Partners and other top investors, we're a Series C company that has hit $100M in annu…</p>",
+      "jobDescription": "<p><p><strong><a href=\"https://jobicy.com/company/luxury-presence\" target=\"_blank\" rel=\"noopener\">Luxury Presence</a> </strong>is building the AI growth platform for real estate. Back…</p>",
+      "pubDate": "2026-12-01T14:06:45+00:00",
+      "expiryDate": "2026-12-31T23:59:59+00:00",
+      "salaryMin": 220000,
+      "salaryMax": 250000,
+      "salaryCurrency": "USD",
+      "salaryPeriod": "yearly"
+    },
+    {
+      "id": 165300,
+      "url": "https://jobicy.com/jobs/165300-backend-engineer-go-primitives-workflow-engine",
+      "jobSlug": "165300-backend-engineer-go-primitives-workflow-engine",
+      "jobTitle": "Backend Engineer (Go), Primitives: Workflow Engine",
+      "companySlug": "gitlab",
+      "companyName": "GitLab",
+      "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2020/12/WRILS-201207055737-109952.jpg",
+      "jobIndustry": [
+        "Software Engineering"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobTypeSlugs": [
+        "full-time"
+      ],
+      "jobLevelSlugs": [
+        "senior"
+      ],
+      "jobGeo": "UK",
+      "jobLevel": "Senior",
+      "jobExcerpt": "<p>GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and…</p>",
+      "jobDescription": "<p><p><a href=\"https://jobicy.com/company/gitlab\" target=\"_blank\" rel=\"noopener\">GitLab</a> is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to in…</p>",
+      "pubDate": "2026-12-01T10:26:07+00:00",
+      "expiryDate": "2026-12-31T23:59:59+00:00"
+    },
+    {
+      "id": 170001,
+      "url": "https://jobicy.com/jobs/170001-senior-full-stack-dotnet-latam",
+      "jobSlug": "170001-x",
+      "jobTitle": "Senior Full Stack .NET Developer",
+      "companyName": "LatamSoft",
+      "companySlug": "latamsoft",
+      "jobIndustry": [
+        "Software Engineering"
+      ],
+      "jobType": [
+        "Full-Time"
+      ],
+      "jobLevelSlugs": [
+        "senior"
+      ],
+      "jobGeo": "LATAM,  Canada,  USA",
+      "jobLevel": "Senior",
+      "jobExcerpt": "<p>Remote full stack role.</p>",
+      "jobDescription": "<p><p>Remoto para LATAM. React + .NET.</p></p>",
+      "pubDate": "2026-12-01T08:00:00+00:00"
+    },
+    {
+      "id": 170002,
+      "jobTitle": "Staff Platform Engineer",
+      "companyName": "Anywhere Co",
+      "jobGeo": "Anywhere",
+      "jobLevel": "Mid-level",
+      "jobType": [
+        "Contract"
+      ],
+      "jobDescription": "<p><p>Work from anywhere. Distributed team.</p></p>",
+      "pubDate": "2026-11-30T10:00:00+00:00",
+      "salaryMin": 0,
+      "salaryMax": 0
+    },
+    {
+      "id": 170003,
+      "jobTitle": "Backend Developer",
+      "jobDescription": null
+    }
+  ]
+}

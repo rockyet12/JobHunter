@@ -1,0 +1,115 @@
+{
+  "data": [
+    {
+      "slug": "remote-senior-frontend-developer-germany-74151",
+      "company_name": "Divio",
+      "title": "Senior Frontend Developer",
+      "description": "<p><h2>About Divio</h2><p>Divio is a remote-first company spread across Europe. Our core product is a multi-cloud Platform-as-a-Service (PaaS) for deploying and managing web applicati…</p>",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/divio/remote-senior-frontend-developer-germany-74151",
+      "tags": [
+        "Engineering",
+        "Computer Software",
+        "Remote"
+      ],
+      "job_types": [
+        "Full time",
+        "mid-senior"
+      ],
+      "location": "Germany",
+      "created_at": 1796149203
+    },
+    {
+      "slug": "junior-influencer-manager-ai-native-e-commerce-remote-hamburg-36316",
+      "company_name": "SKINBRO GmbH",
+      "title": "Junior Influencer Manager (m/w/d) – AI-native | E-Commerce, Remote",
+      "description": "<p><h2><strong>SKINBRO GmbH · Vollzeit · Remote</strong></h2><p>Du hast noch nie eine Influencer-Kooperation verhandelt? Kein Problem. Das bringen wir dir bei.</p><p>Was wir dir nicht…</p>",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/skinbro-gmbh/junior-influencer-manager-ai-native-e-commerce-remote-hamburg-36316",
+      "tags": [
+        "Remote",
+        "Social Media Manager"
+      ],
+      "job_types": [
+        "Unbefristeter arbeitsvertrag",
+        "berufseinstieg"
+      ],
+      "location": "Hamburg",
+      "created_at": 1796146263
+    },
+    {
+      "slug": "gtm-academy-ai-x-greentech-berlin-373947",
+      "company_name": "Reonic",
+      "title": "GTM Academy (AI x Greentech) (m/f/d)",
+      "description": "<p><p style=\"min-height:1.5em\">The GTM Academy is a twelve-month, multi-track path into go-to-market for ambitious graduates. You'll see the entire GTM motion, from sales and account …</p>",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/reonic/gtm-academy-ai-x-greentech-berlin-373947",
+      "tags": [
+        "Operations"
+      ],
+      "job_types": [
+        "Full Time"
+      ],
+      "location": "Berlin",
+      "created_at": 1796172015
+    },
+    {
+      "slug": "customer-success-manager-french-italian-berlin-454565",
+      "company_name": "Andercore",
+      "title": "Customer Success Manager - French/Italian",
+      "description": "<p><h2><strong>About Andercore</strong></h2><p style=\"min-height:1.5em\">Andercore is the AI-native supplier of industrial materials and goods for energy and infrastructure. We execute…</p>",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/andercore/customer-success-manager-french-italian-berlin-454565",
+      "tags": [
+        "Operations"
+      ],
+      "job_types": [
+        "Full Time"
+      ],
+      "location": "Berlin",
+      "created_at": 1796172011
+    },
+    {
+      "slug": "sales-team-lead-dach-remote-berlin-462999",
+      "company_name": "Andercore",
+      "title": "Sales Team Lead, DACH - Remote",
+      "description": "<p><h2><strong>About Andercore</strong></h2><p style=\"min-height:1.5em\">Andercore is the AI-native supplier of industrial materials and goods for energy and infrastructure. We execute…</p>",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/andercore/sales-team-lead-dach-remote-berlin-462999",
+      "tags": [
+        "Business Development"
+      ],
+      "job_types": [
+        "Full Time"
+      ],
+      "location": "Berlin",
+      "created_at": 1796172011
+    },
+    {
+      "slug": "hybrid-trap-1",
+      "company_name": "Divio",
+      "title": "Full Stack Developer (Hybrid Berlin)",
+      "description": "<p><p>This role is hybrid: two days in office per week.</p></p>",
+      "remote": true,
+      "url": "https://www.arbeitnow.com/jobs/companies/divio/remote-senior-frontend-developer-germany-74151",
+      "tags": [
+        "Engineering",
+        "Computer Software",
+        "Remote"
+      ],
+      "job_types": [
+        "Full time",
+        "mid-senior"
+      ],
+      "location": "Berlin",
+      "created_at": 1796149203
+    }
+  ],
+  "links": {
+    "next": "https://www.arbeitnow.com/api/job-board-api?page=2"
+  },
+  "meta": {
+    "current_page": 1,
+    "per_page": 6
+  }
+}
