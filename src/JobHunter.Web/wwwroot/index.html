@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070a12" />
+  <meta name="description" content="JobHunter — radar de empleos 100% remotos para perfiles Full Stack .NET + React. Búsqueda, scoring 0–100 y reporte de postulaciones." />
+  <title>JobHunter — Radar de empleos 100% remotos</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora__blob aurora__blob--a"></span>
+    <span class="aurora__blob aurora__blob--b"></span>
+    <span class="aurora__blob aurora__blob--c"></span>
+    <span class="aurora__grain"></span>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#hero" aria-label="JobHunter, ir al inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4.5 4.5" />
+            <path d="M8.5 11h5" />
+            <path d="M11 8.5v5" />
+          </svg>
+        </span>
+        <span class="brand__text">JobHunter<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Secciones">
+        <a href="#buscar">Buscar</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#perfil">Perfil</a>
+        <a href="#reporte">Reporte</a>
+      </nav>
+
+      <a class="topbar__cta" href="#buscar">Buscar empleos</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ============================================================ HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__grid">
+        <div class="hero__copy reveal">
+          <p class="eyebrow">
+            <span class="pulse" aria-hidden="true"></span>
+            Radar de empleos · solo remoto
+          </p>
+          <h1 class="hero__title">
+            <span class="hero__name">Roque J. Rivas</span>
+            <span class="hero__role">
+              Full Stack <span class="grad-text">.NET + React</span>
+            </span>
+          </h1>
+          <p class="hero__lede">
+            Escaneo fuentes remotas, puntúo cada aviso de 0 a 100 contra mi perfil real y
+            entrego un reporte donde puedo postularme hoy mismo. Sin ruido, sin ofertas
+            presenciales, sin números inventados.
+          </p>
+
+          <ul class="hero__facts" aria-label="Datos clave">
+            <li class="fact">
+              <span class="fact__label">Modalidad</span>
+              <span class="fact__value">100% remoto</span>
+            </li>
+            <li class="fact">
+              <span class="fact__label">Base</span>
+              <span class="fact__value">Buenos Aires, AR</span>
+            </li>
+            <li class="fact">
+              <span class="fact__label">Zona horaria</span>
+              <span class="fact__value">GMT-3</span>
+            </li>
+            <li class="fact">
+              <span class="fact__label">Disponibilidad</span>
+              <span class="fact__value">14–22</span>
+            </li>
+          </ul>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#buscar">Empezar búsqueda</a>
+            <a class="btn btn--ghost" href="#perfil">Ver mi perfil</a>
+          </div>
+        </div>
+
+        <aside class="hero__panel reveal" aria-labelledby="panel-titulo">
+          <div class="panel">
+            <div class="panel__head">
+              <h2 id="panel-titulo" class="panel__title">Estado del radar</h2>
+              <span class="chip chip--live" id="health-chip" data-state="loading">Verificando…</span>
+            </div>
+
+            <dl class="panel__stats">
+              <div class="stat">
+                <dt>Fuentes activas</dt>
+                <dd id="stat-sources">—</dd>
+              </div>
+              <div class="stat">
+                <dt>Último reporte</dt>
+                <dd id="stat-report">—</dd>
+              </div>
+              <div class="stat">
+                <dt>Umbral actual</dt>
+                <dd id="stat-threshold">45</dd>
+              </div>
+              <div class="stat">
+                <dt>Evidencia</dt>
+                <dd class="stat__value--tags" id="stat-evidence">—</dd>
+              </div>
+            </dl>
+
+            <div class="panel__sources">
+              <p class="panel__caption">Fuentes conectadas</p>
+              <ul class="source-list" id="source-list" aria-label="Fuentes de empleo registradas">
+                <li class="source-list__empty">Consultando /api/health…</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================== BUSCAR -->
+    <section class="section" id="buscar" aria-labelledby="buscar-titulo">
+      <header class="section__head reveal">
+        <p class="section__kicker">01 — Buscar</p>
+        <h2 class="section__title" id="buscar-titulo">Definí el corte y lanzá el escaneo</h2>
+        <p class="section__lede">
+          Sólo entran avisos remotos cuya región cubre mi ubicación. El umbral filtra por
+          puntaje de encaje: más alto, menos ruido.
+        </p>
+      </header>
+
+      <form class="searchbar reveal" id="search-form" novalidate>
+        <div class="field field--slider">
+          <label for="min-score">
+            Puntaje mínimo
+            <output class="field__output" id="min-score-output" for="min-score">45</output>
+          </label>
+          <input
+            type="range"
+            id="min-score"
+            name="minScore"
+            min="0"
+            max="100"
+            step="5"
+            value="45"
+            aria-describedby="min-score-help" />
+          <p class="field__help" id="min-score-help">0 = todo · 45 = alcanzable · 80 = encaje fuerte</p>
+        </div>
+
+        <div class="field">
+          <label for="max-results">Máximo de resultados</label>
+          <input
+            type="number"
+            id="max-results"
+            name="maxResults"
+            min="1"
+            max="500"
+            step="1"
+            value="40"
+            inputmode="numeric"
+            aria-describedby="max-results-help" />
+          <p class="field__help" id="max-results-help">Entre 1 y 500 avisos.</p>
+        </div>
+
+        <div class="field field--action">
+          <button class="btn btn--primary btn--lg" id="search-submit" type="submit">
+            <span class="btn__label">Buscar empleos</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <p class="field__help" id="search-status" role="status" aria-live="polite">
+            Listo para buscar.
+          </p>
+        </div>
+      </form>
+
+      <div class="alert alert--error" id="search-error" role="alert" hidden>
+        <p class="alert__title" id="search-error-title">No se pudo completar la búsqueda</p>
+        <p class="alert__body" id="search-error-body"></p>
+      </div>
+
+      <div class="sources-status" id="sources-status" hidden>
+        <p class="sources-status__title">Fuentes con problemas en esta corrida</p>
+        <ul class="sources-status__list" id="sources-status-list"></ul>
+        <p class="sources-status__note">El resto de las fuentes respondió bien; los resultados mostrados vienen de ésas.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================= RESULTADOS -->
+    <section class="section" id="resultados" aria-labelledby="resultados-titulo">
+      <header class="section__head reveal">
+        <p class="section__kicker">02 — Resultados</p>
+        <h2 class="section__title" id="resultados-titulo">Oportunidades puntuadas</h2>
+        <p class="section__lede" id="results-summary">Todavía no corriste una búsqueda en esta sesión.</p>
+      </header>
+
+      <div class="toolbar reveal" role="group" aria-label="Filtros de resultados">
+        <div class="toolbar__group" role="group" aria-label="Filtrar por veredicto">
+          <span class="toolbar__label" id="filter-label">Veredicto</span>
+          <div class="chips" id="verdict-filter" role="radiogroup" aria-labelledby="filter-label">
+            <button class="chip chip--toggle is-active" type="button" role="radio" aria-checked="true" data-verdict="all">
+              Todos <span class="chip__count" data-count="all">0</span>
+            </button>
+            <button class="chip chip--toggle" type="button" role="radio" aria-checked="false" data-verdict="StrongFit">
+              Encaje fuerte <span class="chip__count" data-count="StrongFit">0</span>
+            </button>
+            <button class="chip chip--toggle" type="button" role="radio" aria-checked="false" data-verdict="GoodFit">
+              Buen encaje <span class="chip__count" data-count="GoodFit">0</span>
+            </button>
+            <button class="chip chip--toggle" type="button" role="radio" aria-checked="false" data-verdict="Stretch">
+              Alcanzable <span class="chip__count" data-count="Stretch">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar__group">
+          <label class="toolbar__label" for="sort-order">Ordenar por</label>
+          <select class="select" id="sort-order">
+            <option value="score">Puntaje (mayor primero)</option>
+            <option value="date">Fecha de publicación (más reciente)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results" id="results" aria-live="polite" aria-busy="false">
+        <div class="empty" id="results-empty">
+          <p class="empty__title">Sin búsqueda todavía</p>
+          <p class="empty__body">
+            Ajustá el puntaje mínimo en <a href="#buscar">Buscar</a> y lanzá el escaneo.
+            Los avisos aparecen acá con su veredicto y el enlace para postularse.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== PERFIL -->
+    <section class="section" id="perfil" aria-labelledby="perfil-titulo">
+      <header class="section__head reveal">
+        <p class="section__kicker">03 — Perfil</p>
+        <h2 class="section__title" id="perfil-titulo">Contra qué se puntúa</h2>
+        <p class="section__lede">
+          El scoring compara cada aviso con este perfil. Si falta, la búsqueda responde 409
+          en lugar de inventar un candidato. La evidencia externa (GitHub y LinkedIn) sólo
+          aparece cuando existe un snapshot real.
+        </p>
+      </header>
+
+      <div class="profile" id="profile-card" data-state="loading" aria-live="polite">
+        <div class="profile__skeleton" aria-hidden="true">
+          <span class="sk sk--title"></span>
+          <span class="sk sk--line"></span>
+          <span class="sk sk--line sk--short"></span>
+          <div class="sk-row">
+            <span class="sk sk--pill"></span><span class="sk sk--pill"></span><span class="sk sk--pill"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== REPORTE -->
+    <section class="section section--last" id="reporte" aria-labelledby="reporte-titulo">
+      <header class="section__head reveal">
+        <p class="section__kicker">04 — Reporte</p>
+        <h2 class="section__title" id="reporte-titulo">Llevate la lista</h2>
+        <p class="section__lede">
+          Generá el reporte con los mismos filtros de la búsqueda. Queda guardado en
+          <code>data/reports</code> y se descarga desde este host.
+        </p>
+      </header>
+
+      <div class="report reveal">
+        <div class="report__actions" role="group" aria-label="Formato del reporte">
+          <button class="btn btn--primary" type="button" data-format="md">
+            <span class="btn__label">Descargar Markdown</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button class="btn btn--outline" type="button" data-format="html">
+            <span class="btn__label">Descargar HTML</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button class="btn btn--outline" type="button" data-format="json">
+            <span class="btn__label">Descargar JSON</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="report__result" id="report-result" role="status" aria-live="polite">
+          <p class="report__hint">Sin reportes generados en esta sesión.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__brand">JobHunter<span class="brand__dot">.</span></p>
+      <p class="footer__meta">
+        Datos en vivo desde las fuentes remotas · API en <a href="/openapi/v1.json">/openapi/v1.json</a>
+      </p>
+      <p class="footer__note">Sin salario o sin fecha publicada se muestra “—”. Nunca se inventan datos.</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
