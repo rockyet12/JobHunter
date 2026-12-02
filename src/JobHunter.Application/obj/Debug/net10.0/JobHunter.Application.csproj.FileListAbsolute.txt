@@ -1,0 +1,15 @@
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/bin/Debug/net10.0/JobHunter.Application.deps.json
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/bin/Debug/net10.0/JobHunter.Application.dll
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/bin/Debug/net10.0/JobHunter.Application.pdb
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/bin/Debug/net10.0/JobHunter.Domain.dll
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/bin/Debug/net10.0/JobHunter.Domain.pdb
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/obj/Debug/net10.0/JobHunter.Application.csproj.AssemblyReference.cache
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/obj/Debug/net10.0/JobHunter.Application.GeneratedMSBuildEditorConfig.editorconfig
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/obj/Debug/net10.0/JobHunter.Application.AssemblyInfoInputs.cache
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/obj/Debug/net10.0/JobHunter.Application.AssemblyInfo.cs
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/obj/Debug/net10.0/JobHunter.Application.csproj.CoreCompileInputs.cache
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/obj/Debug/net10.0/JobHunte.FF6FE9A8.Up2Date
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/obj/Debug/net10.0/JobHunter.Application.dll
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/obj/Debug/net10.0/refint/JobHunter.Application.dll
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/obj/Debug/net10.0/JobHunter.Application.pdb
+/home/roque/BuscadorDeEmpleo/src/JobHunter.Application/obj/Debug/net10.0/ref/JobHunter.Application.dll

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JobHunter.Application/JobHunter.Application.csproj" />
+    <Project Path="src/JobHunter.Domain/JobHunter.Domain.csproj" />
+    <Project Path="src/JobHunter.Infrastructure/JobHunter.Infrastructure.csproj" />
+    <Project Path="src/JobHunter.Web/JobHunter.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JobHunter.Tests/JobHunter.Tests.csproj" />
+  </Folder>
+</Solution>
