@@ -9,6 +9,5 @@
     <Project Path="tests/JobHunter.Tests.Scoring/JobHunter.Tests.Scoring.csproj" />
     <Project Path="tests/JobHunter.Tests.Sources/JobHunter.Tests.Sources.csproj" />
     <Project Path="tests/JobHunter.Tests.Web/JobHunter.Tests.Web.csproj" />
-    <Project Path="tests/JobHunter.Tests/JobHunter.Tests.csproj" />
   </Folder>
 </Solution>
