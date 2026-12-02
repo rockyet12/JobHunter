@@ -4,6 +4,21 @@ Buscador de empleos **100% remotos** que lee el portfolio real de [Roque J. Riva
 
 Sólo se consideran puestos remotos cuya región cubra LATAM, Americas, Worldwide o Argentina/Brasil. Lo on-site e híbrido se descarta.
 
+**Radar público:** https://rockyet12.github.io/JobHunter/ — se regenera solo todos los días.
+
+## Radar diario (GitHub Pages)
+
+`.github/workflows/radar.yml` corre todos los días a las 10:00 UTC y en cada push a `main`:
+levanta la evidencia de GitHub, genera el sitio con `tools/JobHunter.Radar` y lo publica en Pages.
+No necesita servidor ni hosting de terceros.
+
+Para generarlo a mano:
+
+```bash
+dotnet run --project tools/JobHunter.Radar -- --min-score=45 --max-results=60
+# queda en site/index.html
+```
+
 ## Arquitectura
 
 ```
@@ -58,8 +73,14 @@ Endpoints: `GET /api/health`, `GET /api/profile`, `GET /api/search?minScore=45&m
 | Seniority | 10 |
 | Frescura del aviso | 15 |
 
+Los 40 puntos de skills se saturan con un presupuesto de match de ~15 skills con peso: un aviso
+remoto realista pide ese bloque, no las 72 tecnologías del perfil. Sin esa saturación el techo
+quedaba en ~10/40 y ningún aviso podía llegar a «Encaje fuerte».
+
 Veredicto: ≥80 **StrongFit**, ≥60 **GoodFit**, ≥45 **Stretch**, resto Skip. Nada se inventa:
 si el aviso no declara salario o fecha, el reporte muestra `—`.
+
+Una misma vacante publicada en dos bolsas se muestra una sola vez (se queda la mejor puntuada).
 
 ## Tests
 
