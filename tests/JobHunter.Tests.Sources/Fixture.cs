@@ -67,4 +67,16 @@ internal static class Fixture
         using var doc = Load(fixture);
         return new RemoteOkSource(Options()).Parse(doc.RootElement);
     }
+
+    public static IReadOnlyList<JobPosting> ParseGreenhouse(string fixture)
+    {
+        using var doc = Load(fixture);
+        return new GreenhouseSource(Options()).Parse(doc.RootElement);
+    }
+
+    public static IReadOnlyList<JobPosting> ParseAshby(string fixture)
+    {
+        using var doc = Load(fixture);
+        return new AshbySource(Options()).Parse(doc.RootElement);
+    }
 }

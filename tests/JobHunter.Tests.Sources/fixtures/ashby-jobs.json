@@ -1,0 +1,150 @@
+{
+  "jobs": [
+    {
+      "id": "f16dd5e9-ed10-4b8e-b5d7-1b8b5e3f002f",
+      "title": "Creative Producer",
+      "department": "GTM",
+      "team": "Creative Studio",
+      "employmentType": "FullTime",
+      "location": "North America",
+      "secondaryLocations": [
+        {
+          "location": "Europe",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "European Union"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-10-21T23:20:54.426+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "United States"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/linear/f16dd5e9-ed10-4b8e-b5d7-1b8b5e3f002f",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/f16dd5e9-ed10-4b8e-b5d7-1b8b5e3f002f/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\">At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.</p><p style=\"min-height:1.5em\">Founded in 2019, Linear has become the platform of choice",
+      "descriptionPlain": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.\n\nFounded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North America, Europe, and Australia, and we’re continuing to grow internationally. What unites us is relentless focus, fast execution, and a deep care for software craftsmanship.\n\nWe're looking for a Creativ"
+    },
+    {
+      "id": "1d652292-04d9-405c-8101-578efd020e94",
+      "title": "Developer Relations",
+      "department": "GTM",
+      "team": "Marketing",
+      "employmentType": "FullTime",
+      "location": "North America",
+      "secondaryLocations": [
+        {
+          "location": "Europe",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "European Union"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-04-24T03:30:24.628+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "United States"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/linear/1d652292-04d9-405c-8101-578efd020e94",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/1d652292-04d9-405c-8101-578efd020e94/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\">At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.</p><p style=\"min-height:1.5em\">Founded in 2019, Linear has become the platform of choice",
+      "descriptionPlain": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.\n\nFounded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North America, Europe, and Australia, and we’re continuing to grow internationally. What unites us is relentless focus, fast execution, and a deep care for software craftsmanship.\n\nLinear is becoming a much b"
+    },
+    {
+      "id": "aa0673c5-9e06-42f8-a720-6c2e43930c5a",
+      "title": "Product Support Specialist, APAC",
+      "department": "GTM",
+      "team": "Customer Experience",
+      "employmentType": "FullTime",
+      "location": "Australia",
+      "secondaryLocations": [
+        {
+          "location": "Singapore",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "Singapore"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-10-21T23:23:40.829+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Australia"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/linear/aa0673c5-9e06-42f8-a720-6c2e43930c5a",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/aa0673c5-9e06-42f8-a720-6c2e43930c5a/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\">At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.</p><p style=\"min-height:1.5em\">Founded in 2019, Linear has become the platform of choice",
+      "descriptionPlain": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.\n\nFounded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North America, Europe, and Australia, and we’re continuing to grow internationally. What unites us is relentless focus, fast execution, and a deep care for software craftsmanship.\n\nOver the past years, Linear"
+    },
+    {
+      "id": "b32de590-06ce-47d4-8994-66b936df908d",
+      "title": "Production Designer",
+      "department": "GTM",
+      "team": "Creative Studio",
+      "employmentType": "FullTime",
+      "location": "North America",
+      "secondaryLocations": [
+        {
+          "location": "Europe",
+          "address": {
+            "postalAddress": {
+              "addressCountry": "European Union"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2026-08-06T19:59:03.067+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "United States"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/linear/b32de590-06ce-47d4-8994-66b936df908d",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/b32de590-06ce-47d4-8994-66b936df908d/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\">At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.</p><p style=\"min-height:1.5em\">Founded in 2019, Linear has become the platform of choice",
+      "descriptionPlain": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.\n\nFounded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North America, Europe, and Australia, and we’re continuing to grow internationally. What unites us is relentless focus, fast execution, and a deep care for software craftsmanship.\n\nWe’re looking for a Designe"
+    },
+    {
+      "id": "d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+      "title": "Senior / Staff Fullstack Engineer",
+      "department": "Product",
+      "team": "Engineering",
+      "employmentType": "FullTime",
+      "location": "Europe",
+      "secondaryLocations": [],
+      "publishedAt": "2021-04-27T20:13:45.158+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "European Union"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+      "applyUrl": "https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff/application",
+      "descriptionHtml": "<p style=\"min-height:1.5em\">At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.</p><p style=\"min-height:1.5em\">Founded in 2019, Linear has become the platform of choice",
+      "descriptionPlain": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.\n\nFounded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North America, Europe, and Australia, and we’re continuing to grow internationally. What unites us is relentless focus, fast execution, and a deep care for software craftsmanship.\n\nAs a small team, we’re all "
+    }
+  ]
+}

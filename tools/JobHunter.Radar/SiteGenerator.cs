@@ -113,6 +113,7 @@ public static class SiteGenerator
                   <div class="chips" id="filters" role="group" aria-label="Filtrar por encaje">
             """);
         AppendFilterChip(builder, "all", "Todos", jobs.Count, selected: true);
+        AppendFilterChip(builder, "direct", "Acceso directo", jobs.Count(j => j.Job.HasDirectEmployerLink));
         AppendFilterChip(builder, "StrongFit", "Encaje fuerte", jobs.Count(j => j.Score.Verdict == FitVerdict.StrongFit));
         AppendFilterChip(builder, "GoodFit", "Buen encaje", jobs.Count(j => j.Score.Verdict == FitVerdict.GoodFit));
         AppendFilterChip(builder, "Stretch", "Alcanzable", jobs.Count(j => j.Score.Verdict == FitVerdict.Stretch));
@@ -255,7 +256,7 @@ public static class SiteGenerator
         var score = scored.Score;
         var verdict = VerdictKey(score.Verdict);
 
-        builder.Append($"<li class=\"job job--{verdict}\" data-verdict=\"{E(verdict)}\" data-score=\"{score.Total}\">");
+        builder.Append($"<li class=\"job job--{verdict}\" data-verdict=\"{E(verdict)}\" data-score=\"{score.Total}\" data-direct=\"{(job.HasDirectEmployerLink ? "1" : "0")}\">");
         builder.Append("<div class=\"job__head\">");
         builder.Append($"<div class=\"job__score\" aria-label=\"Puntaje {score.Total} de 100\"><b>{score.Total}</b><span>/100</span></div>");
         builder.Append("<div class=\"job__titles\">");
@@ -290,10 +291,20 @@ public static class SiteGenerator
 
         builder.Append("<div class=\"job__foot\">");
         builder.Append($"<span class=\"job__src\">Fuente: {E(job.Source)}</span>");
-        builder.Append(SafeLink(job.Url, "Postularse ↗"));
+        builder.Append(DirectBadge(job));
+        builder.Append(SafeLink(job.Url, job.HasDirectEmployerLink ? "Postularse ↗" : "Ver aviso ↗"));
         builder.Append("</div>");
         builder.Append("</li>");
     }
+
+    /// <summary>
+    /// Distingue una oferta que abre directo en el empleador de una que vive en un agregador.
+    /// Varias bolsas (RemoteOK, Jobicy) muestran su propia página, y algunas la esconden detrás de
+    /// una suscripción; avisarlo evita que parezca que el link está roto.
+    /// </summary>
+    private static string DirectBadge(JobPosting job) => job.HasDirectEmployerLink
+        ? "<span class=\"badge badge--direct\" title=\"Se abre en el sitio del empleador, sin registro\">Acceso directo</span>"
+        : "<span class=\"badge badge--board\" title=\"Se abre en el agregador; puede pedir cuenta para ver la oferta\">Vía agregador</span>";
 
     private static void AppendFact(StringBuilder builder, string label, string value) =>
         builder.Append($"<li><span>{E(label)}</span>{E(value)}</li>");
@@ -513,6 +524,10 @@ public static class SiteGenerator
         .job__skills--miss{color:var(--muted)}
         .job__foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.9rem;flex-wrap:wrap}
         .job__src{color:var(--muted);font-size:.76rem}
+        .badge{font-size:.7rem;font-weight:600;letter-spacing:.02em;padding:.2rem .55rem;border-radius:999px;white-space:nowrap}
+        .badge--direct{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line))}
+        .badge--board{background:transparent;color:var(--muted);border:1px solid var(--line)}
+        .job__foot{gap:.5rem}
         .job__link{
           font-size:.86rem;font-weight:600;text-decoration:none;padding:.35rem .8rem;
           border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));
@@ -564,7 +579,9 @@ public static class SiteGenerator
           const apply = (filter) => {
             let visible = 0;
             for (const job of jobs) {
-              const match = filter === 'all' || job.dataset.verdict === filter;
+              const match =
+                filter === 'all' ||
+                (filter === 'direct' ? job.dataset.direct === '1' : job.dataset.verdict === filter);
               job.classList.toggle('hidden', !match);
               if (match) visible += 1;
             }

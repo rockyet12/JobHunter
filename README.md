@@ -36,13 +36,19 @@ data/                       profile.json, jobs.db y reports/ (ignorados por git)
 
 ## Fuentes de empleo
 
-| Fuente | Filtro remoto |
-| --- | --- |
-| [Remotive](https://remotive.com) | `candidate_required_location` + texto |
-| [Jobicy](https://jobicy.com) | sólo remotos, filtro por geo |
-| [Arbeitnow](https://www.arbeitnow.com) | `remote == true` |
-| [Himalayas](https://himalayas.app) | `locationRestrictions`, `timezoneRestrictions` |
-| [Remote OK](https://remoteok.com) | sólo remotos |
+| Fuente | Tipo | Link al empleador |
+| --- | --- | --- |
+| [Greenhouse](https://boards-api.greenhouse.io) | ATS de empresas (GitLab, Twilio, Stripe…) | **directo**, sin registro |
+| [Ashby](https://api.ashbyhq.com) | ATS de empresas (Supabase, Linear, Notion…) | **directo**, sin registro |
+| [Himalayas](https://himalayas.app) | agregador | `applicationLink` (suele ser el ATS) |
+| [Remotive](https://remotive.com) | agregador | vía remotive.com |
+| [Jobicy](https://jobicy.com) | agregador | vía jobicy.com |
+| [Arbeitnow](https://www.arbeitnow.com) | agregador | vía arbeitnow.com |
+| [Remote OK](https://remoteok.com) | agregador | vía remoteok.com, **detrás de suscripción** |
+
+Las fuentes ATS existen porque los agregadores mandan a su propia página, y RemoteOK además la
+esconde tras un muro premium. Cada aviso lleva `HasDirectEmployerLink`; el radar ordena primero los
+de acceso directo y marca el resto como «Vía agregador».
 
 ## Cómo correrlo
 

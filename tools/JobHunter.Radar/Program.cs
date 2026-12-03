@@ -96,7 +96,9 @@ public static class Program
             IncludeJobicy = !options.DisabledSources.Contains("Jobicy"),
             IncludeArbeitnow = !options.DisabledSources.Contains("Arbeitnow"),
             IncludeHimalayas = !options.DisabledSources.Contains("Himalayas"),
-            IncludeRemoteOk = !options.DisabledSources.Contains("RemoteOk")
+            IncludeRemoteOk = !options.DisabledSources.Contains("RemoteOk"),
+            IncludeGreenhouse = !options.DisabledSources.Contains("Greenhouse"),
+            IncludeAshby = !options.DisabledSources.Contains("Ashby")
         };
 
         var sources = BuildSources(sourceOptions);
@@ -137,12 +139,14 @@ public static class Program
 
     private static IReadOnlyList<IJobSource> BuildSources(JobSourceOptions options)
     {
-        var sources = new List<IJobSource>(5);
+        var sources = new List<IJobSource>(7);
         if (options.IncludeRemotive) sources.Add(new RemotiveSource(options));
         if (options.IncludeJobicy) sources.Add(new JobicySource(options));
         if (options.IncludeArbeitnow) sources.Add(new ArbeitnowSource(options));
         if (options.IncludeHimalayas) sources.Add(new HimalayasSource(options));
         if (options.IncludeRemoteOk) sources.Add(new RemoteOkSource(options));
+        if (options.IncludeGreenhouse) sources.Add(new GreenhouseSource(options));
+        if (options.IncludeAshby) sources.Add(new AshbySource(options));
         return sources;
     }
 
