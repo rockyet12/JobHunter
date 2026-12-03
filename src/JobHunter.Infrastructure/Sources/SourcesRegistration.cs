@@ -50,6 +50,14 @@ public static class SourcesRegistration
             services.AddSingleton<IJobSource>(sp =>
                 new RemoteOkSource(options, sp.GetService<ILogger<RemoteOkSource>>()));
 
+        if (options.IncludeGreenhouse)
+            services.AddSingleton<IJobSource>(sp =>
+                new GreenhouseSource(options, sp.GetService<ILogger<GreenhouseSource>>()));
+
+        if (options.IncludeAshby)
+            services.AddSingleton<IJobSource>(sp =>
+                new AshbySource(options, sp.GetService<ILogger<AshbySource>>()));
+
         return services;
     }
 
@@ -57,12 +65,14 @@ public static class SourcesRegistration
     public static IReadOnlyList<string> EnabledSourceNames(JobSourceOptions options)
     {
         var options2 = options ?? new JobSourceOptions();
-        var names = new List<string>(5);
+        var names = new List<string>(7);
         if (options2.IncludeRemotive) names.Add("Remotive");
         if (options2.IncludeJobicy) names.Add("Jobicy");
         if (options2.IncludeArbeitnow) names.Add("Arbeitnow");
         if (options2.IncludeHimalayas) names.Add("Himalayas");
         if (options2.IncludeRemoteOk) names.Add("RemoteOK");
+        if (options2.IncludeGreenhouse) names.Add("Greenhouse");
+        if (options2.IncludeAshby) names.Add("Ashby");
         return names;
     }
 }

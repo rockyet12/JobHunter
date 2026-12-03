@@ -40,7 +40,10 @@ public sealed class SearchRunner(
             // Varias bolsas republican la misma vacante (RemoteOK y Jobicy comparten fuente).
             // Se queda la mejor puntuada de cada puesto, no una copia por board.
             .DistinctBy(s => DuplicateKey(s.Job), StringComparer.OrdinalIgnoreCase)
-            .OrderByDescending(s => s.Score.Total)
+            // Primero lo que se puede abrir sin cuenta: los avisos con link directo al empleador.
+            // El puntaje sigue siendo el criterio principal dentro de cada grupo.
+            .OrderByDescending(s => s.Job.HasDirectEmployerLink)
+            .ThenByDescending(s => s.Score.Total)
             .ThenByDescending(s => s.Job.PublishedAt)
             .Take(options.MaxResults)
             .ToList();

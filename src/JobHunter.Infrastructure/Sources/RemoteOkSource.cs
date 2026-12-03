@@ -109,7 +109,10 @@ public sealed class RemoteOkSource : IJobSource
                 EmploymentType = null,
                 // date es ISO con offset; si falta se usa epoch. Sin fecha ⇒ FetchedAt (no se inventa).
                 PublishedAt = item.GetDate("date") ?? item.GetDate("epoch") ?? fetchedAt,
-                FetchedAt = fetchedAt
+                FetchedAt = fetchedAt,
+                // La API no expone el link del empleador (`apply_url` apunta a remoteOK.com) y la
+                // página de la oferta está detrás de una suscripción premium.
+                HasDirectEmployerLink = false
             });
         }
 

@@ -127,7 +127,9 @@ public sealed class JobicySource : IJobSource
                 SalaryPeriod = item.GetString("salaryPeriod"),
                 EmploymentType = item.GetStrings("jobType").FirstOrDefault(),
                 PublishedAt = item.GetDate("pubDate") ?? fetchedAt,
-                FetchedAt = fetchedAt
+                FetchedAt = fetchedAt,
+                // `url` apunta a jobicy.com; la oferta del empleador está dentro, a veces tras registro.
+                HasDirectEmployerLink = false
             });
         }
 

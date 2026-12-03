@@ -23,6 +23,13 @@ public sealed class JobPosting
     public DateTimeOffset PublishedAt { get; init; }
     public DateTimeOffset FetchedAt { get; init; }
 
+    /// <summary>
+    /// El <see cref="Url"/> lleva directo a la oferta del empleador (o a su ATS), no a la página del
+    /// agregador. Varias bolsas (RemoteOK) esconden la oferta detrás de una suscripción; con esto la
+    /// UI puede priorizar y marcar los avisos que se pueden abrir sin cuenta.
+    /// </summary>
+    public bool HasDirectEmployerLink { get; init; }
+
     public bool CoversRegion(string region) =>
         Regions.Count == 0
             ? RemoteScope is RemoteScope.Worldwide or RemoteScope.GlobalTimezones

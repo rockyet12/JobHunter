@@ -70,6 +70,14 @@ public static class InfrastructureRegistration
         options.IncludeArbeitnow = ConfigBinding.ReadBool(section, nameof(JobSourceOptions.IncludeArbeitnow), options.IncludeArbeitnow);
         options.IncludeHimalayas = ConfigBinding.ReadBool(section, nameof(JobSourceOptions.IncludeHimalayas), options.IncludeHimalayas);
         options.IncludeRemoteOk = ConfigBinding.ReadBool(section, nameof(JobSourceOptions.IncludeRemoteOk), options.IncludeRemoteOk);
+        options.IncludeGreenhouse = ConfigBinding.ReadBool(section, nameof(JobSourceOptions.IncludeGreenhouse), options.IncludeGreenhouse);
+        options.IncludeAshby = ConfigBinding.ReadBool(section, nameof(JobSourceOptions.IncludeAshby), options.IncludeAshby);
+
+        var greenhouseBoards = ConfigBinding.ReadStringArray(section, nameof(JobSourceOptions.GreenhouseBoards));
+        if (greenhouseBoards.Count > 0) options.GreenhouseBoards = greenhouseBoards;
+
+        var ashbyBoards = ConfigBinding.ReadStringArray(section, nameof(JobSourceOptions.AshbyBoards));
+        if (ashbyBoards.Count > 0) options.AshbyBoards = ashbyBoards;
 
         var maxPerSource = ConfigBinding.ReadInt(section, nameof(JobSourceOptions.MaxPerSource), options.MaxPerSource);
         options.MaxPerSource = maxPerSource is >= 1 and <= 1_000 ? maxPerSource : options.MaxPerSource;

@@ -141,7 +141,9 @@ public sealed class ArbeitnowSource : IJobSource
                 EmploymentType = item.GetStrings("job_types").FirstOrDefault(),
                 // created_at es unix (segundos). Sin fecha ⇒ FetchedAt: la fuente no la expone.
                 PublishedAt = item.GetDate("created_at") ?? fetchedAt,
-                FetchedAt = fetchedAt
+                FetchedAt = fetchedAt,
+                // `url` apunta a arbeitnow.com; no expone el link del empleador.
+                HasDirectEmployerLink = false
             });
         }
 

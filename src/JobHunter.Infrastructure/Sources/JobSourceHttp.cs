@@ -256,6 +256,12 @@ public static class JsonSafe
         return AsString(value);
     }
 
+    /// <summary>Propiedad anidada como elemento, o <c>null</c> si no existe o no es objeto.</summary>
+    public static JsonElement? GetPropertyOrNull(this JsonElement parent, string name) =>
+        TryGetProperty(parent, name, out var value) && value.ValueKind == JsonValueKind.Object
+            ? value
+            : null;
+
     public static string? AsString(JsonElement value) => value.ValueKind switch
     {
         JsonValueKind.String => NullIfBlank(value.GetString()),

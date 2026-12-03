@@ -120,7 +120,9 @@ public sealed class RemotiveSource : IJobSource
                 // publication_date viene ISO (a veces sin offset: se asume UTC). Sin fecha ⇒ FetchedAt,
                 // marcado para no inventar un dato: la fuente no expone la fecha real.
                 PublishedAt = item.GetDate("publication_date") ?? fetchedAt,
-                FetchedAt = fetchedAt
+                FetchedAt = fetchedAt,
+                // `url` apunta a remotive.com; no expone el link del empleador.
+                HasDirectEmployerLink = false
             });
         }
 

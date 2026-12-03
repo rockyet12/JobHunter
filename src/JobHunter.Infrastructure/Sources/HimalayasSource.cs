@@ -133,7 +133,9 @@ public sealed class HimalayasSource : IJobSource
                 EmploymentType = item.GetString("employmentType"),
                 // pubDate es unix. Sin fecha ⇒ FetchedAt: la fuente no expone fecha publicada.
                 PublishedAt = item.GetDate("pubDate") ?? fetchedAt,
-                FetchedAt = fetchedAt
+                FetchedAt = fetchedAt,
+                // applicationLink ya apunta a la oferta (a veces en el ATS del empleador).
+                HasDirectEmployerLink = true
             });
         }
 
